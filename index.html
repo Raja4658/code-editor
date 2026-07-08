@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Code Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header class="glass-header">
+            <div class="logo">
+                <span class="logo-icon">&lt;/&gt;</span>
+                <h1>Live Code Editor</h1>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+
+        <div class="toolbar glass-panel">
+            <button id="btn-run" class="action-btn primary-btn">▶ Run</button>
+            <button id="btn-copy" class="action-btn">📋 Copy</button>
+            <button id="btn-download" class="action-btn">⬇ Download</button>
+            <button id="btn-clear" class="action-btn danger-btn">🗑 Clear</button>
+        </div>
+
+
+        <main class="workspace">
+            <div class="editor-section">
+                <div class="tabs-header glass-panel">
+                    <button class="tab-btn active" data-target="html-box">
+                        <span class="lang-icon html-icon">HTML</span>
+                    </button>
+                    <button class="tab-btn" data-target="css-box">
+                        <span class="lang-icon css-icon">CSS</span>
+                    </button>
+                    <button class="tab-btn" data-target="js-box">
+                        <span class="lang-icon js-icon">JS</span>
+                    </button>
+                </div>
+
+                <div class="editors-container glass-panel">
+                    <div class="editor-box active-editor" id="html-box">
+                        <textarea id="html-code" class="code-editor" placeholder="Write HTML here..."></textarea>
+                    </div>
+
+                    <div class="editor-box" id="css-box">
+                        <textarea id="css-code" class="code-editor" placeholder="Write CSS here..."></textarea>
+                    </div>
+
+                    <div class="editor-box" id="js-box">
+                        <textarea id="js-code" class="code-editor" placeholder="Write JavaScript here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-container glass-panel" id="preview-wrapper">
+                <div class="preview-header">
+                    <h2>Live Preview</h2>
+                    <button id="btn-fullscreen" class="icon-btn" title="Full Screen">⛶</button>
+                </div>
+                <iframe id="preview-frame" title="Live Preview"></iframe>
+            </div>
+        </main>
+
+        <footer class="glass-footer">
+            <div class="stats">
+                <span id="char-count">Characters: 0</span>
+                <span id="word-count">Words: 0</span>
+            </div>
+            <div class="status">
+                <span id="save-status">Auto-saved</span>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
